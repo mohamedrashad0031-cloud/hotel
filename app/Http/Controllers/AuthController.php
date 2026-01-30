@@ -59,25 +59,38 @@ class AuthController extends Controller
     /**
      * Handle login
      */
-    public function login(Request $request)
-    {
-        // Validate input
-        $credentials = $request->validate([
-            'email'    => 'required|email',
-            'password' => 'required|string',
-        ]);
+  public function login(Request $request)
+{
+    $credentials = $request->validate([
+        'email'    => 'required|email',
+        'password' => 'required|string',
+    ]);
 
-        // Attempt login
-        if (Auth::attempt($credentials, $request->filled('remember'))) {
-            $request->session()->regenerate(); // Prevent session fixation
-            return redirect()->intended('/dashboard'); // Redirect to dashboard or intended page
+    // 🔐 TRY TO LOGIN
+    if (Auth::attempt($credentials)) {
+
+        $request->session()->regenerate();
+
+        $user = Auth::user(); // now NOT null ✅
+
+        if ($user->role === 'admin') {
+            return redirect()->route('admin.dashboard');
         }
 
-        // Invalid login
-        return back()->withErrors([
-            'email' => 'Invalid email or password.',
-        ])->onlyInput('email');
+        if ($user->role === 'staff') {
+            return redirect()->route('staff.dashboard');
+        }
+
+        return redirect()->route('guest.dashboard');
     }
+
+    // ❌ LOGIN FAIL
+    return back()->withErrors([
+        'email' => 'Invalid email or password.',
+    ])->onlyInput('email');
+}
+
+
 
     /**
      * Logout user
