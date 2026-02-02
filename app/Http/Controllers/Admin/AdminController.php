@@ -20,13 +20,13 @@ class AdminController extends Controller
         return view('admin.guests', compact('guests'));
     }
 
-    // Show the add guest form
+    
     public function createGuest()
     {
         return view('admin.add-guest');
     }
 
-    // Store a new guest
+ 
     public function storeGuest(Request $request)
     {
         $request->validate([
@@ -40,7 +40,7 @@ class AdminController extends Controller
             'name'     => $request->name,
             'email'    => $request->email,
             'phone'    => $request->phone,
-            'password' => bcrypt($request->password),
+            'password' =>$request->password,
             'role'     => 'guest',
         ]);
 
@@ -48,14 +48,13 @@ class AdminController extends Controller
                          ->with('success', 'Guest added successfully');
     }
 
-    // Show the edit guest form
+
     public function editGuest($id)
     {
         $guest = User::findOrFail($id);
         return view('admin.edit-guest', compact('guest'));
     }
 
-    // Update guest details
     public function updateGuest(Request $request, $id)
     {
         $guest = User::findOrFail($id);
@@ -76,7 +75,7 @@ class AdminController extends Controller
                          ->with('success', 'Guest updated successfully');
     }
 
-    // Delete a guest
+
     public function deleteGuest($id)
     {
         $guest = User::findOrFail($id);
@@ -94,10 +93,7 @@ class AdminController extends Controller
     }
 
    
-    public function rooms()
-    {
-        return view('admin.rooms');
-    }
+ 
 
     public function bookings()
     {

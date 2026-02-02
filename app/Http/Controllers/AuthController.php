@@ -9,21 +9,15 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    /**
-     * Show the register page
-     */
+
     public function showRegister()
     {
-        // Returns resources/views/auth/register.blade.php
         return view('auth.register');
     }
 
-    /**
-     * Handle user registration
-     */
+
     public function register(Request $request)
     {
-        // Validate input
         $request->validate([
             'name'     => 'required|string|max:255',
             'email'    => 'required|email|unique:users,email',
@@ -33,7 +27,7 @@ class AuthController extends Controller
             'password' => 'required|string|min:6|confirmed',
         ]);
 
-        // Create the user
+        
         User::create([
             'name'     => $request->name,
             'email'    => $request->email,
@@ -43,22 +37,18 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        // Redirect to login with success message
+      
         return redirect('/login')->with('success', 'Account created successfully. Please login.');
     }
 
-    /**
-     * Show the login page
-     */
+
     public function showLogin()
     {
-        // Returns resources/views/auth/login.blade.php
+       
         return view('auth.login');
     }
 
-    /**
-     * Handle login
-     */
+ 
   public function login(Request $request)
 {
     $credentials = $request->validate([
@@ -66,12 +56,12 @@ class AuthController extends Controller
         'password' => 'required|string',
     ]);
 
-    // 🔐 TRY TO LOGIN
+
     if (Auth::attempt($credentials)) {
 
         $request->session()->regenerate();
 
-        $user = Auth::user(); // now NOT null ✅
+        $user = Auth::user(); 
 
         if ($user->role === 'admin') {
             return redirect()->route('admin.dashboard');
@@ -84,7 +74,6 @@ class AuthController extends Controller
         return redirect()->route('guest.dashboard');
     }
 
-    // ❌ LOGIN FAIL
     return back()->withErrors([
         'email' => 'Invalid email or password.',
     ])->onlyInput('email');
@@ -92,9 +81,7 @@ class AuthController extends Controller
 
 
 
-    /**
-     * Logout user
-     */
+
     public function logout(Request $request)
     {
         Auth::logout();
