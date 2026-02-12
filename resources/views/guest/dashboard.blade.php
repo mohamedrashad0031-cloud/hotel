@@ -46,7 +46,6 @@
                 Manage your personal information.
             </p>
         </a>
-
     </div>
 
 </main>

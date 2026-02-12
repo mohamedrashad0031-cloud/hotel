@@ -33,6 +33,7 @@ body { background:#eefdf6; }
     <nav class="p-4 space-y-1">
         <a href="{{ route('staff.dashboard') }}" class="nav-item {{ request()->routeIs('staff.dashboard')?'active':'' }}">Dashboard</a>
         <a href="{{ route('staff.bookings') }}" class="nav-item {{ request()->routeIs('staff.bookings')?'active':'' }}">Bookings</a>
+        <a href="{{ route('staff.booking') }}" class="nav-item {{ request()->routeIs('staff.booking')?'active':'' }}">my booking</a>
         <a href="{{ route('staff.rooms') }}" class="nav-item {{ request()->routeIs('staff.rooms')?'active':'' }}">Rooms</a>
         <a href="{{ route('staff.profile') }}" class="nav-item {{ request()->routeIs('staff.profile')?'active':'' }}">Profile</a>
     </nav>

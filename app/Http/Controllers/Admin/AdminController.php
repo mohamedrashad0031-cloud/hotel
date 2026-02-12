@@ -4,11 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Models\Booking;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
-    
     public function dashboard()
     {
         return view('admin.dashboard');
@@ -20,13 +20,11 @@ class AdminController extends Controller
         return view('admin.guests', compact('guests'));
     }
 
-    
     public function createGuest()
     {
         return view('admin.add-guest');
     }
 
- 
     public function storeGuest(Request $request)
     {
         $request->validate([
@@ -40,14 +38,13 @@ class AdminController extends Controller
             'name'     => $request->name,
             'email'    => $request->email,
             'phone'    => $request->phone,
-            'password' =>$request->password,
+            'password' => bcrypt($request->password),
             'role'     => 'guest',
         ]);
 
         return redirect()->route('admin.guests')
                          ->with('success', 'Guest added successfully');
     }
-
 
     public function editGuest($id)
     {
@@ -75,7 +72,6 @@ class AdminController extends Controller
                          ->with('success', 'Guest updated successfully');
     }
 
-
     public function deleteGuest($id)
     {
         $guest = User::findOrFail($id);
@@ -85,23 +81,39 @@ class AdminController extends Controller
                          ->with('success', 'Guest deleted successfully');
     }
 
-    
     public function staffs()
     {
         $staffs = User::where('role', 'staff')->get();
         return view('admin.staffs', compact('staffs'));
     }
 
-   
- 
+    public function rooms()
+    {
+        return view('admin.rooms');
+    }
 
     public function bookings()
     {
-        return view('admin.bookings');
+        $bookings = Booking::latest()->get();
+        return view('admin.bookings', compact('bookings'));
     }
 
     public function payments()
     {
         return view('admin.payments');
+    }
+
+    // ✅ Booking status update method
+    public function updateBookingStatus(Request $request, $id)
+    {
+        $request->validate([
+            'status' => 'required|in:Pending,Confirmed,Cancelled,Payed',
+        ]);
+
+        $booking = Booking::findOrFail($id);
+        $booking->status = $request->status;
+        $booking->save();
+
+        return redirect()->back()->with('success', 'Booking status updated!');
     }
 }

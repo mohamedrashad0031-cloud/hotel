@@ -24,7 +24,6 @@
                 <td class="py-2">{{ $staff->name }}</td>
                 <td class="py-2">{{ $staff->email }}</td>
                 <td class="py-2 capitalize">{{ $staff->role }}</td>
-
                 <td class="py-2 flex gap-2">
 
                     <!-- Edit -->
