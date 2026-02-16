@@ -60,6 +60,7 @@ header {
         <a href="{{ route('admin.rooms') }}" class="nav-item {{ request()->routeIs('admin.rooms') ? 'active' : '' }}">Rooms</a>
         <a href="{{ route('admin.bookings') }}" class="nav-item {{ request()->routeIs('admin.bookings') ? 'active' : '' }}">Bookings</a>
         <a href="{{ route('admin.payments') }}" class="nav-item {{ request()->routeIs('admin.payments') ? 'active' : '' }}">Payments</a>
+        <a href="{{ route('admin.profile') }}" class="nav-item {{ request()->routeIs('admin.profile') ? 'active' : '' }}">Profile</a>
     </nav>
 
     <div class="px-4 py-4 border-t border-green-200">
@@ -84,10 +85,33 @@ header {
 
 <main class="p-6">
     <div class="admin-card">
+
+@if(session('success'))
+<div id="successBox"
+     class="mb-4 rounded-lg bg-green-100 border border-green-300 text-green-800 px-4 py-3 flex justify-between items-center">
+    
+    <span>{{ session('success') }}</span>
+
+    <button onclick="closeSuccess()" class="text-green-900 font-bold">
+        OK
+    </button>
+</div>
+@endif
+
+
         @yield('content')
     </div>
 </main>
 
+
+</main>
+
 </div>
+<script>
+function closeSuccess() {
+    document.getElementById('successBox').style.display = 'none';
+}
+</script>
+
 </body>
 </html>

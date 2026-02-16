@@ -62,11 +62,14 @@ Route::middleware('auth')
 
         // Guests
         Route::get('/guests', [AdminController::class, 'guests'])->name('guests');
+        Route::get('/admin.profile', [AdminController::class, 'profile'])->name('admin.profile');
         Route::get('/guests/create', [AdminController::class, 'createGuest'])->name('guests.create');
         Route::post('/guests/store', [AdminController::class, 'storeGuest'])->name('guests.store');
         Route::get('/guests/edit/{id}', [AdminController::class, 'editGuest'])->name('guests.edit');
         Route::post('/guests/update/{id}', [AdminController::class, 'updateGuest'])->name('guests.update');
         Route::delete('/guests/delete/{id}', [AdminController::class, 'deleteGuest'])->name('guests.delete');
+       Route::get('/profile', [AdminController::class, 'profile'])->name('profile');
+
 
         // Staffs
         Route::get('/staffs', [AdminController::class, 'staffs'])->name('staffs');
