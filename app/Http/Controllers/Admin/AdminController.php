@@ -9,23 +9,11 @@ use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
-public function dashboard()
-{
-    return view('admin.dashboard')
-        ->with('success','TEST MESSAGE');
-}
 
-
-    public function store(LoginRequest $request)
-{
-    $request->authenticate();
-
-    $request->session()->regenerate();
-
-    return redirect()->intended(route('admin.dashboard'))
-        ->with('success', 'Login successful. Welcome Admin!');
-}
-
+ public function dashboard()
+    {
+        return view('admin.dashboard');
+    }
 
     public function guests()
     {
@@ -121,6 +109,16 @@ public function profile()
     // You can return a view for the profile page
     return view('admin.profile'); // make sure this view exists
 }
+
+public function confirm($id)
+{
+    $booking = Booking::findOrFail($id);
+    $booking->status = 'confirmed';
+    $booking->save();
+
+    return back()->with('success','Booking Confirmed');
+}
+
 
 
     

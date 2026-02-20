@@ -7,6 +7,9 @@ use App\Models\Booking;
 
 class GuestBookingController extends Controller
 {
+
+
+
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -25,8 +28,11 @@ class GuestBookingController extends Controller
             'check_out_date' => $validated['check_out_date'],
             'booking_date'   => $validated['booking_date'],
             'status'         => 'pending',
+
+            
         ]);
 
+        
         
 
         return redirect()

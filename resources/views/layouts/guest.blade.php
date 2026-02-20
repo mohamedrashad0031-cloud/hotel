@@ -102,12 +102,18 @@ button:hover {
         <a href="{{ route('guest.rooms') }}" class="nav-item {{ request()->routeIs('guest.rooms') ? 'active' : '' }}">Rooms</a>
         <a href="{{ route('guest.profile') }}" class="nav-item {{ request()->routeIs('guest.profile') ? 'active' : '' }}">Profile</a>
     </nav>
+<a href="{{ route('logout') }}" 
+   onclick="event.preventDefault(); 
+            if(confirm('Are you sure you want to logout?')) {
+                document.getElementById('logout-form').submit();
+            }">
+    Logout
+</a>
 
-    <div class="px-4 py-4 border-t border-green-200">
-<form method="POST" action="{{ route('guest.logout') }}">
+<form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
     @csrf
-    <button type="submit">Logout</button>
 </form>
+
 
 
         <p class="mt-3 text-xs text-green-700 text-center">Rashad • © 2026</p>

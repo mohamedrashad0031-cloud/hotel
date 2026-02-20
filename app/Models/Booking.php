@@ -20,6 +20,12 @@ class Booking extends Model
         return $this->belongsTo(Room::class);
     }
 
+    public function payment()
+{
+    return $this->hasOne(Payment::class);
+}
+
+
     public function guest()
     {
         return $this->belongsTo(\App\Models\User::class, 'user_id');

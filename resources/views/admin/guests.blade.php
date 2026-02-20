@@ -28,7 +28,7 @@
             <th class="text-left py-2 px-3">Action</th>
         </tr>
     </thead>
-
+        
     <tbody>
         @forelse($guests as $guest)
             <tr class="border-b hover:bg-green-50 transition-colors">

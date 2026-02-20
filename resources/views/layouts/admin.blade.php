@@ -64,10 +64,18 @@ header {
     </nav>
 
     <div class="px-4 py-4 border-t border-green-200">
-<form method="POST" action="{{ route('admin.logout') }}">
+<a href="{{ route('logout') }}" 
+   onclick="event.preventDefault(); 
+            if(confirm('Are you sure you want to logout?')) {
+                document.getElementById('logout-form').submit();
+            }">
+    Logout
+</a>
+
+<form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
     @csrf
-    <button type="submit">Logout</button>
 </form>
+
 
 
         </form>
