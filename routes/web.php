@@ -123,3 +123,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/booking/{booking}/pay/process', [GuestController::class, 'processPayment'])
         ->name('guest.booking.pay.process');
 });
+
+
+
+Route::get('/guest/bookings', [GuestBookingController::class, 'index']);

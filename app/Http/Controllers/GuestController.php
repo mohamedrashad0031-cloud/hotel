@@ -6,9 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Room;
 use App\Models\Booking;
+use App\Models\Payment;
 use Stripe\Stripe;
 use Stripe\PaymentIntent;
-
 class GuestController extends Controller
 {
     // Dashboard
@@ -16,6 +16,17 @@ class GuestController extends Controller
     {
         return view('guest.dashboard');
     }
+
+    public function payment()
+{
+    $payments = Payment::whereHas('booking', function ($q) {+
+        $q->where('user_id', Auth::id());
+    })
+    ->latest()
+    ->get();
+
+    return view('guest.payments', compact('payments'));
+}
 
     // Profile
     public function profile()
@@ -42,7 +53,7 @@ class GuestController extends Controller
     }
 
     // Logout
-    public function logout(Request $request)
+    public function logout(Request $request)    
     {
         Auth::logout();
         $request->session()->invalidate();

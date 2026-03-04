@@ -6,18 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Payment extends Model
 {
-
-protected $fillable = [
-    'user_id',
-    'date',
-    'status',
-    'payment_status'
-];
-
+    protected $fillable = [
+        'booking_id',
+        'payment_date',
+        'amount',           // ✅ THIS WAS MISSING
+        'payment_method',
+        'payment_status',
+    ];
 
     public function booking()
-{
-    return $this->belongsTo(Booking::class);
-}
-
+    {
+        return $this->belongsTo(Booking::class);
+    }
 }

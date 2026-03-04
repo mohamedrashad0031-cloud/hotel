@@ -9,6 +9,13 @@ class GuestBookingController extends Controller
 {
 
 
+public function index()
+{
+    $bookings = Booking::all();
+
+    return view('guest.bookings', compact('bookings'));
+}
+
 
     public function store(Request $request)
     {
